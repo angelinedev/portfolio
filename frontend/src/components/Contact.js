@@ -26,15 +26,31 @@ const Contact = ({ data }) => {
     e.preventDefault();
     setIsLoading(true);
     
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      // Import API service
+      const { contactAPI } = await import('../services/api');
+      
+      // Submit to backend
+      await contactAPI.submitMessage(formData);
+      
       toast({
-        title: "Message Sent!",
+        title: "Message Sent Successfully!",
         description: "Thank you for reaching out. I'll get back to you soon!",
       });
+      
+      // Reset form
       setFormData({ name: '', email: '', subject: '', message: '' });
+      
+    } catch (error) {
+      console.error('Error submitting contact form:', error);
+      toast({
+        title: "Error Sending Message",
+        description: "Sorry, there was an issue sending your message. Please try again or contact directly via email.",
+        variant: "destructive"
+      });
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   return (
