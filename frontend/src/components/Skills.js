@@ -71,7 +71,7 @@ const Skills = ({ data }) => {
             return (
               <Card 
                 key={skill.category} 
-                className={`group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border-0 shadow-lg overflow-hidden ${
+                className={`group bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:bg-gray-800/70 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden ${
                   isVisible ? 'animate-fade-in-up' : 'opacity-0'
                 }`}
                 style={{ animationDelay: `${index * 100}ms` }}
@@ -81,7 +81,7 @@ const Skills = ({ data }) => {
                     <div className={`p-3 rounded-xl bg-gradient-to-r ${colorGradient} text-white group-hover:scale-110 transition-transform duration-300`}>
                       <IconComponent className="w-6 h-6" />
                     </div>
-                    <CardTitle className="text-lg font-semibold text-gray-900">
+                    <CardTitle className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors duration-300">
                       {skill.category}
                     </CardTitle>
                   </div>
@@ -102,13 +102,13 @@ const Skills = ({ data }) => {
                     </div>
                     
                     <div className="space-y-2">
-                      <div className="flex justify-between text-sm font-medium text-gray-700">
+                      <div className="flex justify-between text-sm font-medium text-gray-300">
                         <span>Proficiency</span>
                         <span>{animatedLevel}%</span>
                       </div>
                       <Progress 
                         value={animatedLevel} 
-                        className="h-2 bg-gray-200"
+                        className="h-2 bg-gray-700"
                       />
                     </div>
                   </div>
