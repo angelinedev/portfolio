@@ -70,25 +70,25 @@ const Contact = ({ data }) => {
             {/* Contact Information */}
             <div className="space-y-8">
               <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">Get In Touch</h3>
-                <p className="text-gray-600 leading-relaxed mb-8">
+                <h3 className="text-2xl font-bold text-white mb-6">Get In Touch</h3>
+                <p className="text-gray-400 leading-relaxed mb-8">
                   I'm always open to discussing new opportunities, collaborations, or simply connecting with fellow developers and tech enthusiasts.
                 </p>
               </div>
 
               {/* Contact Details */}
               <div className="space-y-6">
-                <Card className="hover:shadow-lg transition-shadow duration-300 border-0 shadow-md">
+                <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:bg-gray-800/70 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
                       <div className="p-3 bg-gradient-to-r from-blue-600 to-emerald-600 rounded-xl">
                         <Mail className="w-6 h-6 text-white" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-gray-900 mb-1">Email</h4>
+                        <h4 className="font-semibold text-white mb-1">Email</h4>
                         <a 
                           href={`mailto:${data.personal.email}`}
-                          className="text-blue-600 hover:text-blue-800 transition-colors duration-300"
+                          className="text-blue-400 hover:text-blue-300 transition-colors duration-300"
                         >
                           {data.personal.email}
                         </a>
@@ -97,17 +97,17 @@ const Contact = ({ data }) => {
                   </CardContent>
                 </Card>
 
-                <Card className="hover:shadow-lg transition-shadow duration-300 border-0 shadow-md">
+                <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:bg-gray-800/70 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
                       <div className="p-3 bg-gradient-to-r from-emerald-600 to-blue-600 rounded-xl">
                         <Phone className="w-6 h-6 text-white" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-gray-900 mb-1">Phone</h4>
+                        <h4 className="font-semibold text-white mb-1">Phone</h4>
                         <a 
                           href={`tel:+91${data.personal.phone}`}
-                          className="text-emerald-600 hover:text-emerald-800 transition-colors duration-300"
+                          className="text-emerald-400 hover:text-emerald-300 transition-colors duration-300"
                         >
                           +91 {data.personal.phone}
                         </a>
@@ -116,15 +116,15 @@ const Contact = ({ data }) => {
                   </CardContent>
                 </Card>
 
-                <Card className="hover:shadow-lg transition-shadow duration-300 border-0 shadow-md">
+                <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:bg-gray-800/70 hover:shadow-lg transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
                       <div className="p-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-xl">
                         <MapPin className="w-6 h-6 text-white" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-gray-900 mb-1">Location</h4>
-                        <p className="text-gray-600">{data.personal.location}</p>
+                        <h4 className="font-semibold text-white mb-1">Location</h4>
+                        <p className="text-gray-400">{data.personal.location}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -133,27 +133,27 @@ const Contact = ({ data }) => {
 
               {/* Social Links */}
               <div>
-                <h4 className="font-semibold text-gray-900 mb-4">Connect with me</h4>
+                <h4 className="font-semibold text-white mb-4">Connect with me</h4>
                 <div className="flex space-x-4">
                   <a 
                     href={`https://${data.personal.linkedin}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 bg-blue-100 hover:bg-blue-200 rounded-xl transition-colors duration-300 group"
+                    className="p-3 bg-gray-800/50 hover:bg-blue-600 rounded-xl transition-colors duration-300 group"
                   >
-                    <Linkedin className="w-6 h-6 text-blue-600 group-hover:scale-110 transition-transform duration-300" />
+                    <Linkedin className="w-6 h-6 text-blue-400 group-hover:text-white group-hover:scale-110 transition-all duration-300" />
                   </a>
                   <a 
                     href="#"
-                    className="p-3 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors duration-300 group"
+                    className="p-3 bg-gray-800/50 hover:bg-gray-700 rounded-xl transition-colors duration-300 group"
                   >
-                    <Github className="w-6 h-6 text-gray-700 group-hover:scale-110 transition-transform duration-300" />
+                    <Github className="w-6 h-6 text-gray-400 group-hover:text-white group-hover:scale-110 transition-all duration-300" />
                   </a>
                   <a 
                     href={`mailto:${data.personal.email}`}
-                    className="p-3 bg-emerald-100 hover:bg-emerald-200 rounded-xl transition-colors duration-300 group"
+                    className="p-3 bg-gray-800/50 hover:bg-emerald-600 rounded-xl transition-colors duration-300 group"
                   >
-                    <Mail className="w-6 h-6 text-emerald-600 group-hover:scale-110 transition-transform duration-300" />
+                    <Mail className="w-6 h-6 text-emerald-400 group-hover:text-white group-hover:scale-110 transition-all duration-300" />
                   </a>
                 </div>
               </div>
@@ -161,9 +161,9 @@ const Contact = ({ data }) => {
 
             {/* Contact Form */}
             <div>
-              <Card className="shadow-2xl border-0">
+              <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm shadow-2xl">
                 <CardHeader>
-                  <CardTitle className="text-2xl text-gray-900">Send a Message</CardTitle>
+                  <CardTitle className="text-2xl text-white">Send a Message</CardTitle>
                 </CardHeader>
                 <CardContent className="p-6">
                   <form onSubmit={handleSubmit} className="space-y-6">
