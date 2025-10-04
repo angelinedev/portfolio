@@ -51,13 +51,13 @@ const Skills = ({ data }) => {
   }, [data.skills]);
 
   return (
-    <section id="skills-section" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <section id="skills-section" className="py-20 bg-gradient-to-br from-slate-900 via-gray-900 to-slate-900">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            Technical <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">Expertise</span>
+          <h2 className="text-4xl lg:text-5xl font-bold text-white mb-4">
+            Technical <span className="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">Expertise</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             A comprehensive toolkit spanning full-stack development, game design, and cloud technologies
           </p>
         </div>
