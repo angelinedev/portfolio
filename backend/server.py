@@ -1,56 +1,123 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field
 from typing import List
-import uuid
-from datetime import datetime
 
+# Import our models and database
+from models import Portfolio, ContactMessage, ContactMessageCreate, PortfolioUpdate
+from database import PortfolioDatabase, ContactDatabase
+from seed_data import ANGELINE_PORTFOLIO_DATA
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
-
 # Create the main app without a prefix
-app = FastAPI()
+app = FastAPI(title="Angeline's Portfolio API", version="1.0.0")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# Initialize database flag
+_db_initialized = False
 
-# Define Models
-class StatusCheck(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+async def init_database():
+    """Initialize database with Angeline's portfolio data if not exists"""
+    global _db_initialized
+    if not _db_initialized:
+        existing_portfolio = await PortfolioDatabase.get_portfolio()
+        if not existing_portfolio:
+            await PortfolioDatabase.create_portfolio(ANGELINE_PORTFOLIO_DATA)
+            logging.info("Database initialized with Angeline's portfolio data")
+        _db_initialized = True
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
-
-# Add your routes to the router instead of directly to app
+# Portfolio Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Angeline's Portfolio API", "status": "active"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.dict()
-    status_obj = StatusCheck(**status_dict)
-    _ = await db.status_checks.insert_one(status_obj.dict())
-    return status_obj
+@api_router.get("/portfolio", response_model=Portfolio)
+async def get_portfolio():
+    """Get complete portfolio data"""
+    await init_database()
+    portfolio = await PortfolioDatabase.get_portfolio()
+    if not portfolio:
+        raise HTTPException(status_code=404, detail="Portfolio not found")
+    return portfolio
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    status_checks = await db.status_checks.find().to_list(1000)
-    return [StatusCheck(**status_check) for status_check in status_checks]
+@api_router.put("/portfolio")
+async def update_portfolio(portfolio_update: PortfolioUpdate):
+    """Update portfolio data"""
+    await init_database()
+    update_data = portfolio_update.dict(exclude_unset=True)
+    if not update_data:
+        raise HTTPException(status_code=400, detail="No data to update")
+    
+    success = await PortfolioDatabase.update_portfolio(update_data)
+    if not success:
+        raise HTTPException(status_code=500, detail="Failed to update portfolio")
+    
+    return {"message": "Portfolio updated successfully"}
+
+@api_router.get("/portfolio/skills")
+async def get_skills():
+    """Get skills only"""
+    await init_database()
+    skills = await PortfolioDatabase.get_skills()
+    return {"skills": skills}
+
+@api_router.get("/portfolio/projects")
+async def get_projects():
+    """Get projects only"""
+    await init_database()
+    projects = await PortfolioDatabase.get_projects()
+    return {"projects": projects}
+
+@api_router.get("/portfolio/experience")
+async def get_experience():
+    """Get experience only"""
+    await init_database()
+    experience = await PortfolioDatabase.get_experience()
+    return {"experience": experience}
+
+# Contact Routes
+@api_router.post("/contact")
+async def submit_contact_message(message: ContactMessageCreate):
+    """Submit a contact form message"""
+    try:
+        message_id = await ContactDatabase.create_message(message.dict())
+        return {"message": "Message sent successfully", "id": str(message_id)}
+    except Exception as e:
+        logging.error(f"Error creating contact message: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to send message")
+
+@api_router.get("/contact/messages", response_model=List[ContactMessage])
+async def get_contact_messages():
+    """Get all contact messages (admin only)"""
+    try:
+        messages = await ContactDatabase.get_all_messages()
+        return messages
+    except Exception as e:
+        logging.error(f"Error fetching messages: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to fetch messages")
+
+@api_router.put("/contact/messages/{message_id}")
+async def update_message_status(message_id: str, status: str):
+    """Update message status"""
+    if status not in ["new", "read", "replied"]:
+        raise HTTPException(status_code=400, detail="Invalid status")
+    
+    try:
+        success = await ContactDatabase.update_message_status(message_id, status)
+        if not success:
+            raise HTTPException(status_code=404, detail="Message not found")
+        return {"message": "Status updated successfully"}
+    except Exception as e:
+        logging.error(f"Error updating message status: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to update status")
 
 # Include the router in the main app
 app.include_router(api_router)
