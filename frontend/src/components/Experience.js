@@ -98,9 +98,9 @@ const Experience = ({ data }) => {
                         </p>
                         
                         {selectedExperience === exp.id && (
-                          <div className="mt-4 p-4 bg-gray-50 rounded-lg animate-fade-in">
-                            <h4 className="font-semibold text-gray-900 mb-2">Key Achievements</h4>
-                            <ul className="text-sm text-gray-700 space-y-1">
+                          <div className="mt-4 p-4 bg-gray-700/50 rounded-lg animate-fade-in">
+                            <h4 className="font-semibold text-white mb-2">Key Achievements</h4>
+                            <ul className="text-sm text-gray-300 space-y-1">
                               {exp.type === 'gamedev' && (
                                 <>
                                   <li>• 20% increase in user engagement through optimized gameplay</li>
