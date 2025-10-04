@@ -1,38 +1,54 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React from 'react';
+import './App.css';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Toaster } from './components/ui/toaster';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Components
+import Navigation from './components/Navigation';
+import Hero from './components/Hero';
+import Skills from './components/Skills';
+import Projects from './components/Projects';
+import Experience from './components/Experience';
+import Education from './components/Education';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+// Mock Data
+import { portfolioData } from './mock/portfolioData';
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+const Portfolio = () => {
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="min-h-screen">
+      <Navigation data={portfolioData} />
+      
+      <main>
+        <section id="hero">
+          <Hero data={portfolioData} />
+        </section>
+        
+        <section id="skills">
+          <Skills data={portfolioData} />
+        </section>
+        
+        <section id="projects">
+          <Projects data={portfolioData} />
+        </section>
+        
+        <section id="experience">
+          <Experience data={portfolioData} />
+        </section>
+        
+        <section id="education">
+          <Education data={portfolioData} />
+        </section>
+        
+        <section id="contact">
+          <Contact data={portfolioData} />
+        </section>
+      </main>
+      
+      <Footer data={portfolioData} />
+      <Toaster />
     </div>
   );
 };
@@ -42,9 +58,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Portfolio />} />
         </Routes>
       </BrowserRouter>
     </div>
