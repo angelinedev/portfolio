@@ -50,26 +50,26 @@ const Experience = ({ data }) => {
                     
                     {/* Content card */}
                     <Card 
-                      className={`flex-1 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1 cursor-pointer ${
-                        selectedExperience === exp.id ? 'ring-2 ring-blue-500 shadow-xl' : ''
+                      className={`flex-1 bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:bg-gray-800/70 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1 cursor-pointer ${
+                        selectedExperience === exp.id ? 'ring-2 ring-blue-400 shadow-xl' : ''
                       }`}
                       onClick={() => setSelectedExperience(selectedExperience === exp.id ? null : exp.id)}
                     >
                       <CardHeader className="pb-4">
                         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                           <div>
-                            <CardTitle className="text-xl text-gray-900 mb-2 flex items-center">
-                              <Briefcase className="w-5 h-5 mr-2 text-blue-600" />
+                            <CardTitle className="text-xl text-white mb-2 flex items-center group-hover:text-blue-400 transition-colors duration-300">
+                              <Briefcase className="w-5 h-5 mr-2 text-blue-400" />
                               {exp.title}
                             </CardTitle>
                             
                             <div className="space-y-2">
-                              <div className="flex items-center text-gray-600">
+                              <div className="flex items-center text-gray-300">
                                 <Building className="w-4 h-4 mr-2" />
                                 <span className="font-medium">{exp.company}</span>
                               </div>
                               
-                              <div className="flex flex-wrap gap-4 text-sm text-gray-500">
+                              <div className="flex flex-wrap gap-4 text-sm text-gray-400">
                                 <div className="flex items-center">
                                   <MapPin className="w-4 h-4 mr-1" />
                                   {exp.location}
@@ -93,7 +93,7 @@ const Experience = ({ data }) => {
                       </CardHeader>
                       
                       <CardContent>
-                        <p className="text-gray-700 leading-relaxed">
+                        <p className="text-gray-300 leading-relaxed">
                           {exp.description}
                         </p>
                         
