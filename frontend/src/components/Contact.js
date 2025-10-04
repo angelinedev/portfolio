@@ -169,7 +169,7 @@ const Contact = ({ data }) => {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="name" className="text-gray-700 font-medium">Name</Label>
+                        <Label htmlFor="name" className="text-gray-300 font-medium">Name</Label>
                         <Input
                           id="name"
                           name="name"
@@ -177,11 +177,11 @@ const Contact = ({ data }) => {
                           onChange={handleInputChange}
                           placeholder="Your full name"
                           required
-                          className="border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                          className="bg-gray-700/50 border-gray-600 text-white placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="email" className="text-gray-700 font-medium">Email</Label>
+                        <Label htmlFor="email" className="text-gray-300 font-medium">Email</Label>
                         <Input
                           id="email"
                           name="email"
@@ -190,13 +190,13 @@ const Contact = ({ data }) => {
                           onChange={handleInputChange}
                           placeholder="your.email@example.com"
                           required
-                          className="border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                          className="bg-gray-700/50 border-gray-600 text-white placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
                         />
                       </div>
                     </div>
                     
                     <div className="space-y-2">
-                      <Label htmlFor="subject" className="text-gray-700 font-medium">Subject</Label>
+                      <Label htmlFor="subject" className="text-gray-300 font-medium">Subject</Label>
                       <Input
                         id="subject"
                         name="subject"
@@ -204,12 +204,12 @@ const Contact = ({ data }) => {
                         onChange={handleInputChange}
                         placeholder="What would you like to discuss?"
                         required
-                        className="border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                        className="bg-gray-700/50 border-gray-600 text-white placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
                       />
                     </div>
                     
                     <div className="space-y-2">
-                      <Label htmlFor="message" className="text-gray-700 font-medium">Message</Label>
+                      <Label htmlFor="message" className="text-gray-300 font-medium">Message</Label>
                       <Textarea
                         id="message"
                         name="message"
@@ -218,7 +218,7 @@ const Contact = ({ data }) => {
                         placeholder="Tell me more about your project or inquiry..."
                         rows={5}
                         required
-                        className="border-gray-300 focus:border-blue-500 focus:ring-blue-500 resize-none"
+                        className="bg-gray-700/50 border-gray-600 text-white placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500 resize-none"
                       />
                     </div>
                     
