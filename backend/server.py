@@ -115,6 +115,8 @@ async def update_message_status(message_id: str, status: str):
         if not success:
             raise HTTPException(status_code=404, detail="Message not found")
         return {"message": "Status updated successfully"}
+    except HTTPException:
+        raise  # Re-raise HTTPExceptions as-is
     except Exception as e:
         logging.error(f"Error updating message status: {str(e)}")
         raise HTTPException(status_code=500, detail="Failed to update status")
